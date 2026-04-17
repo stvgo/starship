@@ -1,6 +1,7 @@
 package main
 
 import (
+	"image/color"
 	_ "image/png"
 	"log"
 
@@ -9,6 +10,8 @@ import (
 )
 
 var img *ebiten.Image
+
+const intervalEje = 50
 
 // init se ejecuta una sola vez al arrancar el programa, antes de main.
 // Úsala para cargar recursos: imágenes, sonidos, fuentes, etc.
@@ -47,19 +50,19 @@ func (g *Game) Update() error {
 	s := ebiten.IsKeyPressed(ebiten.KeyArrowDown)
 
 	if w {
-		g.Y = -2
+		g.Y -= intervalEje
 	}
 
 	if a {
-		g.X = -2
+		g.X -= intervalEje
 	}
 
 	if s {
-		g.Y = 2
+		g.Y += intervalEje
 	}
 
 	if d {
-		g.X = 2
+		g.X += intervalEje
 	}
 
 	return nil
@@ -74,10 +77,10 @@ func (g *Game) Update() error {
 //
 // El parámetro screen es el lienzo donde dibujas todo.
 func (g *Game) Draw(screen *ebiten.Image) {
-
-	op := &ebiten.DrawImageOptions{}
-
+	screen.Fill(color.White)
+	var op = &ebiten.DrawImageOptions{}
 	op.GeoM.Translate(g.X, g.Y)
+	op.GeoM.Scale(0.1, 0.1)
 	screen.DrawImage(img, op)
 }
 
